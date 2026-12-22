@@ -1,0 +1,35 @@
+{
+  "name": "pea-redesign",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c gray,red \"npm:dev:api\" \"npm:dev:web\"",
+    "start": "node server/index.js",
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test server/test/*.test.js",
+    "test:ui": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.0",
+    "lucide-react": "^0.460.0",
+    "pdfkit": "^0.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
